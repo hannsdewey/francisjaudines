@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Francis Joseco Jaudines | Virtual Assistant Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0F2537',
+              light: '#16354E',
+              dark: '#091722',
+            },
+            tealaccent: {
+              DEFAULT: '#0D9488',
+              hover: '#0F766E',
+              light: '#CCFBF1',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Subtle custom animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up {
+      animation: fadeUp 0.6s ease-out both;
+    }
+    /* Toast transition */
+    #toast {
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#334155] font-sans antialiased selection:bg-tealaccent/20 selection:text-navy">
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-lg bg-navy text-white font-bold text-sm flex items-center justify-center shadow-sm group-hover:bg-tealaccent transition-colors">
+          FJ
+        </span>
+        <span class="font-bold text-navy text-sm sm:text-base tracking-tight">Francis J. Jaudines</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#home" class="hover:text-tealaccent transition-colors">Home</a>
+        <a href="#services" class="hover:text-tealaccent transition-colors">Services</a>
+        <a href="#experience" class="hover:text-tealaccent transition-colors">Experience</a>
+        <a href="#tools" class="hover:text-tealaccent transition-colors">Tools &amp; Setup</a>
+        <a href="#contact" class="px-4 py-2 rounded-lg bg-navy text-white hover:bg-tealaccent transition-colors shadow-sm">
+          Contact Me
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" aria-label="Toggle menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2 text-sm font-medium">
+      <a href="#home" class="mobile-link block px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-700">Home</a>
+      <a href="#services" class="mobile-link block px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-700">Services</a>
+      <a href="#experience" class="mobile-link block px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-700">Experience</a>
+      <a href="#tools" class="mobile-link block px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-700">Tools &amp; Setup</a>
+      <a href="#contact" class="mobile-link block px-3 py-2 rounded-lg bg-navy text-white text-center">Contact Me</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section id="home" class="relative overflow-hidden bg-white border-b border-slate-200">
+      <div class="absolute inset-0 bg-[radial-gradient(#0D9488_0.5px,transparent_0.5px)] [background-size:24px_24px] opacity-[0.06] pointer-events-none"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Content -->
+          <div class="lg:col-span-7 fade-up">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tealaccent-light/70 text-tealaccent-hover text-xs sm:text-sm font-semibold mb-6 border border-tealaccent/20">
+              <span class="w-2 h-2 rounded-full bg-tealaccent animate-pulse"></span>
+              Available for Remote Virtual Assistant Roles
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-navy tracking-tight leading-tight">
+              Francis Joseco Jaudines
+            </h1>
+            <p class="mt-3 text-base sm:text-lg font-semibold text-tealaccent-hover">
+              Experienced Operations Supervisor &amp; BPO Veteran | Customer Support, Billing, Technical Assistance &amp; Admin Operations
+            </p>
+            <p class="mt-5 text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+              18+ years of progressive experience in customer service, sales, billing, queue/complaint management, and education—now helping businesses streamline daily operations remotely.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="mt-8 flex flex-wrap gap-3.5">
+              <a href="#contact" class="px-6 py-3 rounded-xl bg-tealaccent hover:bg-tealaccent-hover text-white font-semibold text-sm sm:text-base shadow-md shadow-tealaccent/20 transition-all">
+                Hire Me / Contact
+              </a>
+              <a href="/assets/Francis Joseco Jaudines - Resume.pdf" class="px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-navy font-semibold text-sm sm:text-base border border-slate-300 shadow-sm transition-all">
+                View CV
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Profile Photo -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end fade-up" style="animation-delay: 0.1s;">
+            <div class="relative">
+              <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full p-2 bg-gradient-to-br from-navy via-tealaccent to-teal-300 shadow-xl">
+                <img
+                  src="/assets/Papa pic.jpg"
+                  alt="Francis Joseco Jaudines"
+                  onerror="this.onerror=null; this.src='https://placehold.co/400x400/0F2537/FFFFFF?text=FJ';"
+                  class="w-full h-full object-cover object-top rounded-full border-4 border-white bg-slate-100"
+                />
+              </div>
+              <!-- Floating Badge -->
+              <div class="absolute -bottom-2 -left-2 sm:bottom-3 sm:-left-6 bg-white rounded-xl px-4 py-2.5 shadow-lg border border-slate-100 flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-navy/10 text-navy flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500 font-medium">Trusted Veteran</p>
+                  <p class="text-sm font-bold text-navy">Metro Manila, PH</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Metrics Strip -->
+        <div class="mt-14 pt-8 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-navy text-white flex items-center justify-center shrink-0 font-bold text-lg">
+              18+
+            </div>
+            <div>
+              <p class="font-bold text-navy text-base">18+ Years Experience</p>
+              <p class="text-sm text-slate-500">Customer Ops &amp; Service Delivery</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-tealaccent text-white flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-bold text-navy text-base">BPO &amp; Operations Lead</p>
+              <p class="text-sm text-slate-500">SLA, Queue &amp; Team Supervision</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-navy/10 text-navy flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 20.055a12.083 12.083 0 01-6.16-9.477L12 14z" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-bold text-navy text-base">Teaching &amp; Training Background</p>
+              <p class="text-sm text-slate-500">Clear Coaching &amp; SOP Creation</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Core VA Services Section -->
+    <section id="services" class="py-16 sm:py-20 bg-[#F8FAFC]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="text-tealaccent font-semibold text-sm uppercase tracking-wider">What I Do</p>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-bold text-navy tracking-tight">Core Virtual Assistant Services</h2>
+          <p class="mt-3 text-slate-600 text-base">Reliable, process-driven remote support built on nearly two decades of frontline and leadership experience.</p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Service 1 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-tealaccent/40 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-tealaccent-light text-tealaccent-hover flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-navy">Customer Support &amp; Escalations</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Email, chat, and phone support, complaint management, and calm de-escalation to keep customer satisfaction high.
+            </p>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-tealaccent/40 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-tealaccent-light text-tealaccent-hover flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-navy">Sales, Billing &amp; Order Processing</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Invoicing support, warranty claims, accurate order processing, and proactive account retention follow-ups.
+            </p>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-tealaccent/40 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-tealaccent-light text-tealaccent-hover flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-navy">Operations &amp; Queue Management</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Daily workflow coordination, SLA tracking, customer service reporting, and structured team supervision.
+            </p>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-tealaccent/40 transition-all">
+            <div class="w-12 h-12 rounded-xl bg-tealaccent-light text-tealaccent-hover flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-navy">Technical Support</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Tier-1 troubleshooting, clear step-by-step customer guidance, and thorough issue documentation for faster resolution.
+            </p>
+          </div>
+
+          <!-- Service 5 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-tealaccent/40 transition-all md:col-span-2 lg:col-span-2">
+            <div class="w-12 h-12 rounded-xl bg-tealaccent-light text-tealaccent-hover flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-navy">Training, Onboarding &amp; Admin</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Curriculum and SOP creation, new-hire coaching, scheduling, and organized administrative documentation—powered by 7 years of classroom teaching and BPO leadership.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Experience Timeline -->
+    <section id="experience" class="py-16 sm:py-20 bg-white border-y border-slate-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="text-tealaccent font-semibold text-sm uppercase tracking-wider">Career Path</p>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-bold text-navy tracking-tight">Experience Timeline</h2>
+          <p class="mt-3 text-slate-600 text-base">A consistent track record of growth across education, frontline customer service, and operations supervision.</p>
+        </div>
+
+        <div class="mt-12 relative border-l-2 border-slate-200 ml-3 sm:ml-4 space-y-10">
+          <!-- Role 1 -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-tealaccent ring-4 ring-white shadow-sm"></span>
+            <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <h3 class="text-lg font-bold text-navy">Operations Supervisor — Sales, Billing &amp; Technical Support</h3>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-tealaccent-light text-tealaccent-hover w-fit">2019 – Present</span>
+              </div>
+              <p class="mt-1 text-sm font-semibold text-slate-600">Teleperformance Philippines</p>
+              <ul class="mt-3 space-y-2 text-sm text-slate-600 list-disc list-inside">
+                <li>Supervise daily operations across sales, billing, and technical support workflows to maintain service standards and SLA compliance.</li>
+                <li>Coach agents on troubleshooting, billing accuracy, and de-escalation to improve first-contact resolution and customer satisfaction.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 2 -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-navy ring-4 ring-white shadow-sm"></span>
+            <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <h3 class="text-lg font-bold text-navy">Customer Service Representative — Sales, Billing, Orders</h3>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-200 text-slate-700 w-fit">2013 – 2019</span>
+              </div>
+              <p class="mt-1 text-sm font-semibold text-slate-600">Teleperformance Philippines</p>
+              <ul class="mt-3 space-y-2 text-sm text-slate-600 list-disc list-inside">
+                <li>Handled inbound customer inquiries spanning sales, billing adjustments, and order processing with accuracy and professionalism.</li>
+                <li>Partnered with cross-functional teams to resolve order discrepancies and retain accounts.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 3 -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-navy ring-4 ring-white shadow-sm"></span>
+            <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <h3 class="text-lg font-bold text-navy">Customer Service Representative &amp; Queue Support Specialist</h3>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-200 text-slate-700 w-fit">2008 – 2012</span>
+              </div>
+              <p class="mt-1 text-sm font-semibold text-slate-600">Teletech Philippines</p>
+              <ul class="mt-3 space-y-2 text-sm text-slate-600 list-disc list-inside">
+                <li><strong class="text-navy">Sales, Billing &amp; Warranty:</strong> Assisted customers with product sales, billing inquiries, and warranty claims.</li>
+                <li><strong class="text-navy">Queue Support Specialist:</strong> Managed queue support, customer service reports, and complaints management to stabilize workflow bottlenecks.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 4 -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-navy/70 ring-4 ring-white shadow-sm"></span>
+            <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <h3 class="text-lg font-bold text-navy">Middle School Teacher</h3>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-200 text-slate-700 w-fit">2006 – 2008</span>
+              </div>
+              <p class="mt-1 text-sm font-semibold text-slate-600">Holy Infant Montessori School</p>
+              <ul class="mt-3 space-y-2 text-sm text-slate-600 list-disc list-inside">
+                <li>Delivered middle school instruction, assessed student progress, and maintained classroom discipline and parent communication.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 5 -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-navy/70 ring-4 ring-white shadow-sm"></span>
+            <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <h3 class="text-lg font-bold text-navy">Secondary School Teacher</h3>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-200 text-slate-700 w-fit">2001 – 2006</span>
+              </div>
+              <p class="mt-1 text-sm font-semibold text-slate-600">St. Thomas School of Novaliches (Zabarte Subd., Novaliches, QC)</p>
+              <ul class="mt-3 space-y-2 text-sm text-slate-600 list-disc list-inside">
+                <li>Taught secondary school coursework, prepared lesson plans, and mentored students in academic and behavioral development.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Remote Work Setup & Tools Section -->
+    <section id="tools" class="py-16 sm:py-20 bg-[#F8FAFC]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="text-tealaccent font-semibold text-sm uppercase tracking-wider">Readiness</p>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-bold text-navy tracking-tight">Remote Work Setup &amp; Tools</h2>
+          <p class="mt-3 text-slate-600 text-base">Equipped with proven tools and structured workflows to integrate smoothly into remote teams.</p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Left Column: Core Skills & Tools -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
+            <h3 class="text-lg font-bold text-navy flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-tealaccent-light text-tealaccent-hover flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              Core Skills &amp; Tools
+            </h3>
+            <p class="mt-2 text-xs text-slate-500">Click any badge below to edit or customize directly if needed.</p>
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <span contenteditable="true" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-tealaccent-light hover:text-tealaccent-hover text-navy text-sm font-medium border border-slate-200 transition-colors cursor-text">CRM Systems</span>
+              <span contenteditable="true" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-tealaccent-light hover:text-tealaccent-hover text-navy text-sm font-medium border border-slate-200 transition-colors cursor-text">Google Workspace</span>
+              <span contenteditable="true" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-tealaccent-light hover:text-tealaccent-hover text-navy text-sm font-medium border border-slate-200 transition-colors cursor-text">Microsoft Office</span>
+              <span contenteditable="true" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-tealaccent-light hover:text-tealaccent-hover text-navy text-sm font-medium border border-slate-200 transition-colors cursor-text">Ticket / Queue Management</span>
+              <span contenteditable="true" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-tealaccent-light hover:text-tealaccent-hover text-navy text-sm font-medium border border-slate-200 transition-colors cursor-text">Email &amp; Chat Support</span>
+              <span contenteditable="true" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-tealaccent-light hover:text-tealaccent-hover text-navy text-sm font-medium border border-slate-200 transition-colors cursor-text">Reporting &amp; QA</span>
+              <span contenteditable="true" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-tealaccent-light hover:text-tealaccent-hover text-navy text-sm font-medium border border-slate-200 transition-colors cursor-text">Zoom / Microsoft Teams</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Work Setup & Availability -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
+            <h3 class="text-lg font-bold text-navy flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-navy/10 text-navy flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </span>
+              Work Setup &amp; Availability
+            </h3>
+            <dl class="mt-5 divide-y divide-slate-100 text-sm">
+              <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                <dt class="font-semibold text-navy">Location</dt>
+                <dd class="text-slate-600 sm:text-right">Metro Manila / Caloocan, Philippines</dd>
+              </div>
+              <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                <dt class="font-semibold text-navy">Availability</dt>
+                <dd contenteditable="true" class="text-slate-600 sm:text-right">Flexible Timezones</dd>
+              </div>
+              <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                <dt class="font-semibold text-navy">Internet</dt>
+                <dd contenteditable="true" class="text-slate-600 sm:text-right">100 Mbps|PLDT</dd>
+              </div>
+              <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                <dt class="font-semibold text-navy">Workstation</dt>
+                <dd contenteditable="true" class="text-slate-600 sm:text-right">Desktop & Laptop</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contact Section -->
+    <section id="contact" class="py-16 sm:py-20 bg-white border-t border-slate-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-br from-navy to-navy-dark rounded-3xl overflow-hidden shadow-xl p-8 sm:p-12 text-white">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+            <!-- Left: Heading & Message -->
+            <div>
+              <p class="text-teal-300 font-semibold text-sm uppercase tracking-wider">Get in Touch</p>
+              <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight">Let’s Work Together</h2>
+              <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+                Looking for a dependable Virtual Assistant to manage customer operations, billing, or team support? Reach out directly through any of the channels here and I will respond promptly.
+              </p>
+              <p class="mt-6 text-xs sm:text-sm text-slate-400">
+                Location: Metro Manila, Philippines
+              </p>
+            </div>
+
+            <!-- Right: Contact Details -->
+            <div class="space-y-4 text-sm sm:text-base md:border-l md:border-white/15 md:pl-10">
+              <div class="flex items-center gap-3.5">
+                <span class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-xs text-slate-400">Phone</p>
+                  <span contenteditable="true" class="text-slate-100 font-medium">+63 9513334549</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3.5">
+                <span class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-xs text-slate-400">Email</p>
+                  <span contenteditable="true" class="text-slate-100 font-medium">francisjaudines@yahoo.com</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3.5">
+                <span class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-xs text-slate-400">Profile</p>
+                  <span contenteditable="true" class="text-slate-100 font-medium">www.linkedin.com/in/francis-jaudines-12b367457
+
+</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer class="bg-navy-dark text-slate-400 py-8 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <p>&copy; <span id="year">2026</span> Francis Joseco Jaudines. All rights reserved.</p>
+      <p class="text-slate-500">Virtual Assistant &amp; Customer Operations Portfolio</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+
+    // Dynamic year
+    const yearEl = document.getElementById('year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
+    // Client-side contact form handling with toast
+    const contactForm = document.getElementById('contact-form');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    if (contactForm && toast) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        contactForm.reset();
+
+        toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 4000);
+      });
+    }
+  </script>
+</body>
+</html>
